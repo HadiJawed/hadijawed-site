@@ -9,7 +9,13 @@
 <meta property="og:description" content="A free finance tracker with budgets, goals, net worth and a Canadian tax estimate. No account needed.">
 <meta property="og:url" content="https://hadijawedd.netlify.app/">
 <meta property="og:type" content="website">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://hadijawedd.netlify.app/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hadi Jawed: Make your money work harder. Free money tools and videos for Canadians.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://hadijawedd.netlify.app/">
+<link rel="icon" href="/finance-tracker/icon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#070A1A">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -76,7 +82,7 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px;color:var(--ink)}
 .hero{position:relative}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px 64px;align-items:center}
 .who{display:flex;align-items:center;gap:14px;font-weight:700}
-.who img{width:58px;height:58px;border-radius:50%;object-fit:cover;object-position:center 30%;box-shadow:0 0 0 2px var(--bg),0 0 0 4px rgba(255,210,63,.8)}
+.who img{flex:none;width:58px;height:58px;border-radius:50%;object-fit:cover;object-position:center 30%;box-shadow:0 0 0 2px var(--bg),0 0 0 4px rgba(255,210,63,.8)}
 .who span{color:var(--soft);font-weight:500;display:block;font-size:15px}
 
 /* the growth machine: glass card with a glow behind it */
@@ -160,9 +166,13 @@ input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px var(-
 form{display:grid;gap:12px}
 form label{font-weight:800}
 .field{display:flex;gap:12px;flex-wrap:wrap}
-input[type=email]{flex:1 1 240px;min-height:56px;font:600 17px Archivo,system-ui,sans-serif;padding:0 22px;border-radius:999px;border:0;background:rgba(7,10,26,.45);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);outline:none;transition:box-shadow .15s}
+input[type=email],.contact input,.contact textarea{flex:1 1 240px;min-height:56px;font:600 17px Archivo,system-ui,sans-serif;padding:0 22px;border-radius:999px;border:0;background:rgba(7,10,26,.45);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);outline:none;transition:box-shadow .15s}
 input[type=email]::placeholder{color:rgba(255,255,255,.5)}
-input[type=email]:focus{box-shadow:inset 0 0 0 2px var(--sun)}
+input[type=email]:focus,.contact input:focus,.contact textarea:focus{box-shadow:inset 0 0 0 2px var(--sun)}
+.contact form>div{display:grid;gap:8px}
+.contact input,.contact textarea{width:100%}
+.contact textarea{min-height:150px;padding:16px 22px;border-radius:26px;resize:vertical;line-height:1.5}
+.contact .btn{justify-self:start}
 .msg{font-size:15px;min-height:1.5em;font-weight:700;color:var(--sun)}
 .hide{position:absolute;left:-9999px}
 
@@ -170,6 +180,7 @@ input[type=email]:focus{box-shadow:inset 0 0 0 2px var(--sun)}
 footer{border-top:1px solid var(--edge);margin-top:clamp(40px,6vw,80px)}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 32px;align-items:center;padding-block:36px;color:var(--soft)}
 .foot nav a{font-size:15px}
+@media(max-width:600px){header nav{gap:8px}header nav .btn{padding:0 14px}}
 
 /* one orchestrated load moment: hero card lands, bars rise */
 @media(prefers-reduced-motion:no-preference){
@@ -190,6 +201,7 @@ footer{border-top:1px solid var(--edge);margin-top:clamp(40px,6vw,80px)}
       <a href="#tools">Tools</a>
       <a href="#videos">Videos</a>
       <a href="#about">About</a>
+      <a href="#contact">Contact</a>
       <a class="btn" href="#newsletter">Newsletter</a>
     </nav>
   </div>
@@ -235,7 +247,7 @@ footer{border-top:1px solid var(--edge);margin-top:clamp(40px,6vw,80px)}
 
   <div class="proof">
     <ul>
-      <li>Used by 100+ people</li>
+      <li>Finance grad, Wilfrid Laurier University</li>
       <li>No account, and your data stays in your browser</li>
       <li>Panelist at a Fidelity Canada investor event</li>
     </ul>
@@ -246,16 +258,16 @@ footer{border-top:1px solid var(--edge);margin-top:clamp(40px,6vw,80px)}
       <div class="two">
         <div class="stack">
           <h2>One tracker for your whole financial picture.</h2>
-          <p class="lede">Income, spending, investing, goals and taxes in one free dashboard. It runs entirely in your browser, so nothing is uploaded and there's nothing to sign up for.</p>
+          <p class="lede">Spending, bills, goals, net worth and taxes in one free app. Install it on your phone or computer and use it offline. Your entries stay on your device, with no account needed.</p>
           <div class="row"><a class="btn ink" href="https://hadijawedd.netlify.app/finance-tracker">Open the Finance Tracker</a></div>
         </div>
         <ul class="feats">
-          <li><h3>Monthly dashboard</h3><p>Income, expenses, investing and cash savings by month, with a spending breakdown.</p></li>
-          <li><h3>Budgets that warn you</h3><p>Set targets by category. Bars turn amber at 80% and red when you go over.</p></li>
-          <li><h3>RRSP, TFSA and savings goals</h3><p>Compare what you planned to invest with what you actually did, and track each goal's progress.</p></li>
-          <li><h3>Net worth and growth</h3><p>Assets, liabilities and a compound-growth projection you can adjust.</p></li>
-          <li><h3>Canadian tax estimate</h3><p>Federal tax and take-home pay, pulled from the salary in your profile.</p></li>
-          <li><h3>Yours to keep</h3><p>Export to CSV or JSON any time, and archive a year to compare year over year.</p></li>
+          <li><h3>Know what's safe to spend</h3><p>Your dashboard shows what's left this month after bills and goal savings.</p></li>
+          <li><h3>Budgets and bills</h3><p>Set spending limits by category and keep track of bills that repeat.</p></li>
+          <li><h3>Goals with a plan</h3><p>See how close you are to each goal and how to budget toward it.</p></li>
+          <li><h3>Net worth and growth</h3><p>Add what you own and owe, then see how your money could grow.</p></li>
+          <li><h3>Canadian tax estimate</h3><p>Estimate federal and provincial tax, CPP, EI and take-home pay.</p></li>
+          <li><h3>Yours to keep</h3><p>Back up your data any time, or download it as a spreadsheet.</p></li>
         </ul>
       </div>
       <div class="next">
@@ -268,14 +280,15 @@ footer{border-top:1px solid var(--edge);margin-top:clamp(40px,6vw,80px)}
 
   <section class="band videos" id="videos">
     <div class="wrap two">
-      <a class="vid" id="vid" href="https://www.youtube.com/@HadiJawedd">
+      <a class="vid" id="vid" aria-label="Watch Have $1,000 Saved Up? Do This NOW! on YouTube" href="https://www.youtube.com/watch?v=f63lcW9_JQA">
         <img src="assets/latest-video.jpg" alt="" width="960" height="540">
         <span class="play" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 30 30"><path d="M8 4l20 11L8 26z" fill="#17153B"/></svg></span>
       </a>
       <div class="stack">
         <h2>Money, explained like I'd explain it to a friend.</h2>
         <p class="lede">Short, practical videos on budgeting, investing and making the most of Canadian accounts.</p>
-        <div><p class="small" style="font-weight:700;color:var(--soft);margin-bottom:4px">Latest video</p><a class="vid-title" id="vtitle" href="https://www.youtube.com/@HadiJawedd">Watch the latest video</a></div>
+        <div><p class="small" style="font-weight:700;color:var(--soft);margin-bottom:4px">Latest full video</p><a class="vid-title" id="vtitle" href="https://www.youtube.com/watch?v=f63lcW9_JQA">Have $1,000 Saved Up? Do This NOW!</a></div>
+        <div><p class="small" style="font-weight:700;color:var(--soft);margin-bottom:4px">Latest Short</p><a id="stitle" style="font-weight:800;display:inline-block;padding:8px 0;text-underline-offset:4px" href="https://www.youtube.com/shorts/OvYWzDYC0AE">this is how I started investing.</a></div>
         <ul class="topics"><li>Budgeting</li><li>Investing</li><li>RRSP and TFSA</li><li>Financial goals</li></ul>
         <div class="row"><a class="btn ink" href="https://www.youtube.com/@HadiJawedd?sub_confirmation=1">Subscribe on YouTube</a></div>
       </div>
@@ -315,6 +328,26 @@ footer{border-top:1px solid var(--edge);margin-top:clamp(40px,6vw,80px)}
           <button class="btn sun" type="submit">Subscribe</button>
         </div>
         <p class="msg" id="msg" role="status" aria-live="polite"></p>
+        <p class="fine" style="color:#DDE0FF">Your email is sent to Kit, my newsletter service. <a href="/privacy">Privacy</a></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="band contact" id="contact">
+    <div class="wrap two">
+      <div class="stack">
+        <h2>Work with me.</h2>
+        <p class="lede">Have a brand partnership, speaking event or question? Tell me what you have in mind.</p>
+      </div>
+      <form id="contactForm" name="contact" method="POST" data-netlify="true" netlify-honeypot="website">
+        <input type="hidden" name="form-name" value="contact">
+        <label class="hide" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
+        <div><label for="cname">Your name</label><input id="cname" name="name" required autocomplete="name" maxlength="100"></div>
+        <div><label for="cemail">Your email</label><input type="email" id="cemail" name="email" required autocomplete="email"></div>
+        <div><label for="cmessage">Message</label><textarea id="cmessage" name="message" required maxlength="5000"></textarea></div>
+        <button class="btn sun" type="submit">Send message</button>
+        <p class="msg" id="cmsg" role="status" aria-live="polite"></p>
+        <p class="fine">See how your details are used on the <a href="/privacy">privacy page</a>.</p>
       </form>
     </div>
   </section>
@@ -328,21 +361,47 @@ footer{border-top:1px solid var(--edge);margin-top:clamp(40px,6vw,80px)}
       <a href="https://www.youtube.com/@HadiJawedd">YouTube</a>
       <a href="https://www.blossomsocial.com/users/Hadi-Jawed__wJQUNrcNTp8CBGXq">Blossom</a>
       <a href="https://buymeacoffee.com/hadijawed">Buy me a coffee</a>
+      <a href="/privacy">Privacy</a>
     </nav>
   </div>
 </footer>
 
 <script>
 {
-  // ── Update these when you post a new video ──
-  const LATEST_VIDEO_ID = 'f63lcW9_JQA';
-  const LATEST_VIDEO_TITLE = 'Have $1,000 Saved Up? Do This NOW!';
   const KIT_FORM = 'https://app.kit.com/forms/80a6a4f433/subscriptions';
 
-  const vurl = 'https://www.youtube.com/watch?v=' + LATEST_VIDEO_ID;
-  const vt = document.getElementById('vtitle'), va = document.getElementById('vid');
-  vt.textContent = LATEST_VIDEO_TITLE; vt.href = vurl; va.href = vurl;
-  va.setAttribute('aria-label', 'Watch ' + LATEST_VIDEO_TITLE + ' on YouTube');
+  // ── Newest video and Short, straight from YouTube. If this fails, the ones in the page stay. ──
+  fetch('/api/latest-videos').then(r => r.ok ? r.json() : Promise.reject()).then(({ video, short }) => {
+    if (video) {
+      const vt = document.getElementById('vtitle'), va = document.getElementById('vid');
+      if (!va.href.endsWith(video.id)) {
+        const img = va.querySelector('img'), src = 'https://i.ytimg.com/vi/' + video.id + '/maxresdefault.jpg';
+        img.onerror = () => { img.onerror = null; img.src = src.replace('maxres', 'hq'); };
+        img.src = src;
+      }
+      vt.textContent = video.title;
+      vt.href = va.href = 'https://www.youtube.com/watch?v=' + video.id;
+      va.setAttribute('aria-label', 'Watch ' + video.title + ' on YouTube');
+    }
+    if (short) {
+      const st = document.getElementById('stitle');
+      st.textContent = short.title;
+      st.href = 'https://www.youtube.com/shorts/' + short.id;
+    }
+  }).catch(() => {});
+
+  // ── Contact form (Netlify Forms) ──
+  document.getElementById('contactForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const f = e.target, out = document.getElementById('cmsg'), b = f.querySelector('button');
+    b.disabled = true; out.textContent = 'Sending…';
+    try {
+      const res = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(f)).toString() });
+      if (!res.ok) throw new Error();
+      f.reset(); out.textContent = "Message sent. Thanks, I'll get back to you.";
+    } catch { out.textContent = "Your message didn't send. Please try again."; }
+    b.disabled = false;
+  });
 
   // ── Growth calculator ──
   const fmt = n => '$' + Math.round(n).toLocaleString('en-CA');
